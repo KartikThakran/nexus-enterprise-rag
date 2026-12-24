@@ -1,0 +1,50 @@
+name: nexus-enterprise-rag
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: nexus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run sh setup.sh}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nexus"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    build: .
+    image: nexus-local
+    command: uvicorn nexus.api:app --host 0.0.0.0 --port 8000
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: nexus
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      ADMIN_KEY: ${ADMIN_KEY:?Run sh setup.sh}
+      READER_KEY: ${READER_KEY:?Run sh setup.sh}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      OMP_NUM_THREADS: 2
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ./.model:/app/.model:ro
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+  dashboard:
+    pull_policy: never
+    image: nexus-local
+    command: streamlit run dashboard.py --server.address=0.0.0.0 --server.maxUploadSize=10 --browser.gatherUsageStats=false
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  data:

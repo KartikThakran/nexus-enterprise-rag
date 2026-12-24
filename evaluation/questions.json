@@ -1,0 +1,12 @@
+[
+  {"question":"How long are audit logs retained?", "source":"security.pdf", "page":2, "contains":"365 days"},
+  {"question":"What is the annual learning allowance?", "source":"benefits.md", "contains":"$1,200"},
+  {"question":"Who approves international travel?", "source":"travel.docx", "contains":"department director"},
+  {"question":"How often are customer updates required?", "source":"support.txt", "contains":"30 minutes"},
+  {"question":"What is the capital of Brazil?", "source":null},
+  {"question":"What is the dental allowance?", "source":null},
+  {"question":"Why are audit logs retained?", "source":null},
+  {"question":"How long are audit logs retained in Japan?", "source":null},
+  {"question":"Who approves domestic travel?", "source":null},
+  {"question":"Who owns the corporate jet?", "source":null}
+]

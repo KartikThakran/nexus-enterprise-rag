@@ -1,0 +1,15 @@
+name: Verify NEXUS
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh setup.sh
+      - run: docker compose build api
+      - run: docker compose run --rm -e OPENAI_API_KEY= api python -m pytest -q -p no:cacheprovider
+      - run: docker compose up -d --wait
+      - run: curl --retry 8 --retry-connrefused -fsS http://localhost:8501/_stcore/health

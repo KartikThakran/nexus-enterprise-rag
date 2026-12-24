@@ -1,0 +1,15 @@
+*
+!requirements.txt
+!nexus/
+!nexus/*.py
+!tests/
+!tests/*.py
+!evaluation/
+!evaluation/questions.json
+!samples/
+!samples/*
+!.streamlit/
+!.streamlit/config.toml
+!dashboard.py
+!load_samples.py
+**/__pycache__

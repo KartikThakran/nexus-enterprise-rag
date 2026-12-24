@@ -1,0 +1,3 @@
+Priority one incidents
+The on-call engineer must acknowledge critical incidents within 15 minutes.
+Customer updates are required every 30 minutes until service is restored.
