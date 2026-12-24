@@ -7,9 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: sh setup.sh
       - run: docker compose build api
       - run: docker compose run --rm -e OPENAI_API_KEY= api python -m pytest -q -p no:cacheprovider
       - run: docker compose up -d --wait
-      - run: curl --retry 8 --retry-connrefused -fsS http://localhost:8501/_stcore/health
+      - run: curl --retry 8 --retry-all-errors --retry-delay 2 -fsS http://localhost:8501/_stcore/health

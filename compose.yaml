@@ -40,6 +40,11 @@ services:
       retries: 40
   dashboard:
     pull_policy: never
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
     image: nexus-local
     command: streamlit run dashboard.py --server.address=0.0.0.0 --server.maxUploadSize=10 --browser.gatherUsageStats=false
     ports: ["127.0.0.1:8501:8501"]
