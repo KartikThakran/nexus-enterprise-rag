@@ -95,8 +95,8 @@ with st.form("question"):
     question = st.text_input("Question or search terms", placeholder="How long are audit logs retained?",
                              max_chars=500)
     a, b, _ = st.columns([1, 1, 3])
-    ask = a.form_submit_button("Ask NEXUS", type="primary", use_container_width=True)
-    search = b.form_submit_button("Search", use_container_width=True)
+    ask = a.form_submit_button("Ask NEXUS", type="primary", width="stretch")
+    search = b.form_submit_button("Search", width="stretch")
 if (ask or search) and question.strip():
     with st.spinner("Reviewing evidence…"):
         result = request("POST", "/ask" if ask else "/search",
